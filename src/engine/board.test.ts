@@ -42,8 +42,9 @@ describe('createBoard', () => {
     expect(values.length).toBe(12);
     const counts = new Map<number, number>();
     for (const v of values) counts.set(v, (counts.get(v) ?? 0) + 1);
-    for (const [, c] of counts) expect(c % 2).toBe(0);
-    expect(counts.size).toBeLessThanOrEqual(3);
+    // 6 pairs cycling through 3 values => 2 pairs (4 tiles) per value
+    expect(counts.size).toBe(3);
+    for (const [, c] of counts) expect(c).toBe(4);
   });
 
   it('marks path tiles and the goal tile', () => {
