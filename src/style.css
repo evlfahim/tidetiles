@@ -1,0 +1,4 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #0b1d2a; color: #e8f4f8; }
+.app { min-height: 100vh; display: grid; place-items: center; text-align: center; }
