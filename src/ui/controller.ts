@@ -4,6 +4,7 @@ import { createBoard } from '../engine/board';
 import { selectTile } from '../engine/matching';
 import { riseTide } from '../engine/tide';
 import { renderTitle, renderDifficulty, renderGame, renderEnd, type Screen } from './screens';
+import { saveScore } from '../engine/scores';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 
@@ -11,6 +12,8 @@ let screen: Screen = 'title';
 let board: Board | null = null;
 let difficulty: Difficulty = 'moderate';
 let elapsedMs = 0;
+let lastHighScore = 0;
+let lastIsNewHigh = false;
 let startTime = 0;
 let tideTimer: number | null = null;
 let tickTimer: number | null = null;
@@ -43,7 +46,12 @@ function startGame(diff: Difficulty) {
 
 function endGame() {
   clearTimers();
-  if (board) elapsedMs = Date.now() - startTime;
+  if (board) {
+    elapsedMs = Date.now() - startTime;
+    const r = saveScore(board.difficulty, score());
+    lastHighScore = r.highScore;
+    lastIsNewHigh = r.isNew;
+  }
   screen = 'end';
 }
 
@@ -55,7 +63,7 @@ function render() {
   if (screen === 'title') app.innerHTML = renderTitle();
   else if (screen === 'difficulty') app.innerHTML = renderDifficulty();
   else if (screen === 'game' && board) app.innerHTML = renderGame(board, elapsedMs, score());
-  else if (screen === 'end' && board) app.innerHTML = renderEnd(board, elapsedMs, score());
+  else if (screen === 'end' && board) app.innerHTML = renderEnd(board, elapsedMs, score(), lastHighScore, lastIsNewHigh);
 }
 
 function onClick(e: MouseEvent) {

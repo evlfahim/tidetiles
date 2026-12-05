@@ -1,6 +1,7 @@
 import type { Board, Difficulty } from '../engine/types';
 import { DIFFICULTIES } from '../engine/types';
 import { pathProgress } from '../engine/path';
+import { getHighScore } from '../engine/scores';
 
 export type Screen = 'title' | 'difficulty' | 'game' | 'end';
 
@@ -17,7 +18,7 @@ export function renderDifficulty(): string {
   const buttons = (Object.keys(DIFFICULTIES) as Difficulty[])
     .map((d) => `<button class="btn btn-diff" data-action="difficulty" data-difficulty="${d}">
         <span class="diff-label">${DIFFICULTIES[d].label}</span>
-        <span class="diff-meta">rise every ${DIFFICULTIES[d].tideRiseIntervalMs / 1000}s</span>
+        <span class="diff-meta">rise every ${DIFFICULTIES[d].tideRiseIntervalMs / 1000}s · best ${getHighScore(d)}</span>
       </button>`)
     .join('');
   return `
@@ -69,7 +70,7 @@ export function renderGame(board: Board, elapsedMs: number, score: number): stri
     </div>`;
 }
 
-export function renderEnd(board: Board, elapsedMs: number, score: number): string {
+export function renderEnd(board: Board, elapsedMs: number, score: number, highScore?: number, isNewHigh?: boolean): string {
   const won = board.status === 'won';
   const secs = Math.floor(elapsedMs / 1000);
   const time = `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
@@ -81,7 +82,9 @@ export function renderEnd(board: Board, elapsedMs: number, score: number): strin
         <div class="hud-item"><span class="hud-label">Score</span><span class="hud-value">${score}</span></div>
         <div class="hud-item"><span class="hud-label">Time</span><span class="hud-value">${time}</span></div>
         <div class="hud-item"><span class="hud-label">Pairs</span><span class="hud-value">${board.matchedPairs}/${board.totalPairs}</span></div>
+        <div class="hud-item"><span class="hud-label">Best</span><span class="hud-value">${highScore ?? score}</span></div>
       </div>
+      ${isNewHigh ? '<p class="new-high">New high score!</p>' : ''}
       <div class="end-actions">
         <button class="btn btn-primary" data-action="play-again">Play again</button>
         <button class="btn btn-ghost" data-action="main-menu">Main menu</button>

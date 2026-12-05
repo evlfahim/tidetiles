@@ -39,3 +39,6 @@ h2 { margin: 0; font-size: 1.6rem; }
 .end-sub { color: #9fc3d4; margin: 0; }
 .end-stats { display: flex; gap: 12px; }
 .end-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+.new-high { color: #ffd166; font-weight: 700; margin: 0.5rem 0 0; }
+.diff-meta { opacity: 0.85; font-size: 0.85rem; }
