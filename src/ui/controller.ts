@@ -5,6 +5,7 @@ import { selectTile } from '../engine/matching';
 import { riseTide } from '../engine/tide';
 import { renderTitle, renderDifficulty, renderGame, renderEnd, type Screen } from './screens';
 import { saveScore } from '../engine/scores';
+import { computeScore } from '../engine/scoring';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 
@@ -56,7 +57,7 @@ function endGame() {
 }
 
 function score(): number {
-  return board ? board.matchedPairs * 100 : 0;
+  return board ? computeScore(board, elapsedMs) : 0;
 }
 
 function render() {
