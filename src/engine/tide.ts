@@ -21,6 +21,7 @@ export function riseTide(board: Board): TideResult {
     if (r >= board.rows - board.tideLevel && r < board.rows - prevLevel) {
       for (let c = 0; c < board.cols; c++) {
         const t = board.tiles[r][c];
+        if (t.isGoal) continue;
         if (t.state === 'hidden' || t.state === 'revealed') {
           t.state = 'submerged';
           newlySubmerged.push(t);

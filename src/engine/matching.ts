@@ -1,5 +1,5 @@
 import type { Board, Pos, Tile } from './types';
-import { isSubmerged } from './board';
+import { isTileSubmerged } from './board';
 import { updateStatus } from './endgame';
 
 export type MatchResult =
@@ -16,7 +16,7 @@ export function selectTile(board: Board, row: number, col: number): MatchResult 
   if (!tile) return { kind: 'ignored', reason: 'no tile' };
   if (tile.value <= 0) return { kind: 'ignored', reason: 'empty cell' };
   if (tile.state === 'matched') return { kind: 'ignored', reason: 'already matched' };
-  if (isSubmerged(board, row)) return { kind: 'ignored', reason: 'submerged' };
+  if (isTileSubmerged(board, tile)) return { kind: 'ignored', reason: 'submerged' };
 
   // Deselect if clicking the same tile
   if (board.selected && board.selected.row === row && board.selected.col === col) {

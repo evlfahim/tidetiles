@@ -56,3 +56,18 @@ describe('path reveal', () => {
     expect(b.path.revealedCount).toBe(1);
   });
 });
+
+describe('goal tile reveal despite submersion', () => {
+  it('reveals the goal tile even when its row is submerged', () => {
+    const b = createBoard({ rows: 4, cols: 4, pairCount: 4, valueCount: 4, difficulty: 'calm' }, seededRng(11));
+    b.tideLevel = 2; // row 3 (goal) submerged
+    const g = b.path.goal;
+    const t = b.tiles[g.row][g.col];
+    expect(t.isGoal).toBe(true);
+    // goal tile is not submerged
+    expect(t.state).not.toBe('submerged');
+    // reveal path tiles; goal should become revealed
+    revealPath(b);
+    expect(t.state === 'revealed' || t.state === 'matched').toBe(true);
+  });
+});

@@ -9,6 +9,12 @@ export function isSubmerged(board: Board, row: number): boolean {
   return row >= board.rows - board.tideLevel;
 }
 
+// The goal tile is never submerged: it must remain reachable/revealable.
+export function isTileSubmerged(board: Board, tile: Tile): boolean {
+  if (tile.isGoal) return false;
+  return isSubmerged(board, tile.row);
+}
+
 // Monotonic path (down/right only) from start to goal.
 export function generatePath(rows: number, cols: number, rng: () => number): Pos[] {
   const path: Pos[] = [{ row: 0, col: 0 }];
@@ -112,7 +118,10 @@ export function submergedTiles(board: Board): Tile[] {
   const out: Tile[] = [];
   for (let r = 0; r < board.rows; r++) {
     if (isSubmerged(board, r)) {
-      for (let c = 0; c < board.cols; c++) out.push(board.tiles[r][c]);
+      for (let c = 0; c < board.cols; c++) {
+        const t = board.tiles[r][c];
+        if (!t.isGoal) out.push(t);
+      }
     }
   }
   return out;

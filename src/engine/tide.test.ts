@@ -24,10 +24,10 @@ describe('riseTide', () => {
     const r = riseTide(b);
     expect(r.kind).toBe('risen');
     if (r.kind === 'risen') {
-      expect(r.newlySubmerged.length).toBe(4); // one row of 4
-      expect(r.newlySubmerged.every((t) => t.row === 3)).toBe(true);
+      expect(r.newlySubmerged.length).toBe(3); // one row of 4, goal excluded
+      expect(r.newlySubmerged.every((t) => t.row === 3 && !t.isGoal)).toBe(true);
     }
-    expect(b.tiles[3].every((t) => t.state === 'submerged')).toBe(true);
+    expect(b.tiles[3].every((t) => t.state === 'submerged' || t.isGoal)).toBe(true);
   });
 
   it('keeps matched tiles matched in submerged rows', () => {

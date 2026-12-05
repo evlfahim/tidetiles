@@ -77,7 +77,7 @@ describe('submersion', () => {
     expect(isSubmerged(b, 3)).toBe(true);
     expect(isSubmerged(b, 2)).toBe(true);
     expect(isSubmerged(b, 1)).toBe(false);
-    expect(submergedTiles(b).length).toBe(8);
+    expect(submergedTiles(b).length).toBe(7); // goal tile excluded
   });
 
   it('getTile returns tile or undefined', () => {

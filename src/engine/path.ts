@@ -1,5 +1,5 @@
 import type { Board } from './types';
-import { isSubmerged } from './board';
+import { isTileSubmerged } from './board';
 
 // Reveal the next hidden path tile (in start→goal order) that is not
 // submerged or matched. Returns true if a tile was revealed.
@@ -7,7 +7,7 @@ export function revealNextPathTile(board: Board): boolean {
   for (const p of board.path.tiles) {
     const t = board.tiles[p.row]?.[p.col];
     if (!t) continue;
-    if (t.state === 'hidden' && !isSubmerged(board, p.row)) {
+    if (t.state === 'hidden' && !isTileSubmerged(board, t)) {
       t.state = 'revealed';
       board.path.revealedCount++;
       return true;
@@ -22,7 +22,7 @@ export function revealPath(board: Board): number {
   for (const p of board.path.tiles) {
     const t = board.tiles[p.row]?.[p.col];
     if (!t) continue;
-    if (t.state === 'hidden' && !isSubmerged(board, p.row)) {
+    if (t.state === 'hidden' && !isTileSubmerged(board, t)) {
       t.state = 'revealed';
       board.path.revealedCount++;
       revealed++;
