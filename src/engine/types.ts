@@ -55,5 +55,6 @@ export interface Board {
   path: PathState;
   matchedPairs: number;
   totalPairs: number;
+  selected: Pos | null;
   status: 'playing' | 'won' | 'lost';
 }
