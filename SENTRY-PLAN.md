@@ -39,4 +39,4 @@ Core logic lives in a framework-agnostic engine module (src/engine/) with no DOM
 - [x] 10. Add responsive CSS so tiles fit most screens without resizing
 - [x] 11. Add end-game screens with play-again/main-menu and verify full loop in browser
 - [x] 12. Run full test suite and production build; fix any failures
-- [ ] 13. Write README: how to run locally (npm install && npm run dev), how to test, how to build, and how to turn the engine into a plugin (import tidetiles-engine, drive it from any host)
+- [x] 13. Write README: how to run locally (npm install && npm run dev), how to test, how to build, and how to turn the engine into a plugin (import tidetiles-engine, drive it from any host)
