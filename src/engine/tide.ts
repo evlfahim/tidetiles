@@ -1,4 +1,5 @@
 import type { Board, Tile } from './types';
+import { revealNextPathTile } from './path';
 
 export type TideResult =
   | { kind: 'risen'; tideLevel: number; newlySubmerged: Tile[] }
@@ -32,6 +33,8 @@ export function riseTide(board: Board): TideResult {
     const sel = board.tiles[board.selected.row]?.[board.selected.col];
     if (!sel || sel.state === 'submerged') board.selected = null;
   }
+
+  revealNextPathTile(board);
 
   if (board.tideLevel >= board.maxTide) {
     board.status = 'lost';
