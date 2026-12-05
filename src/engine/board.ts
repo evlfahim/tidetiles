@@ -99,6 +99,7 @@ export function createBoard(config: BoardConfig, rng: () => number = Math.random
     path: pathState,
     matchedPairs: 0,
     totalPairs: pairCount,
+    selected: null,
     status: 'playing',
   };
 }

@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import { createBoard } from './board';
-import { selectTile } from './matching';
 import { riseTide } from './tide';
 import { checkWin, checkLose, updateStatus, isWon, isLost } from './endgame';
 import type { BoardConfig } from './types';

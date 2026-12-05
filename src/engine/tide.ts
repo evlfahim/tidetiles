@@ -38,7 +38,7 @@ export function riseTide(board: Board): TideResult {
   revealNextPathTile(board);
 
   updateStatus(board);
-  if (board.status === 'lost') {
+  if (board.status !== 'playing') {
     return { kind: 'flooded', tideLevel: board.tideLevel };
   }
 
