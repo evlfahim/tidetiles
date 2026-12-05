@@ -40,3 +40,7 @@ Core logic lives in a framework-agnostic engine module (src/engine/) with no DOM
 - [x] 11. Add end-game screens with play-again/main-menu and verify full loop in browser
 - [x] 12. Run full test suite and production build; fix any failures
 - [x] 13. Write README: how to run locally (npm install && npm run dev), how to test, how to build, and how to turn the engine into a plugin (import tidetiles-engine, drive it from any host)
+- [ ] 14. Fix goal-tile reveal logic so the goal tile (or the path to it) is revealed by the tide/matching despite submersion, e.g. exclude the goal row from submersion or reveal it at a fixed tide level
+- [ ] 15. Reveal multiple path tiles per tide rise (or reveal the full path as tide advances) so pathProgress can reach 100% before the board floods
+- [ ] 16. Add a time/tide bonus to score so matching speed matters beyond matchedPairs*100
+- [ ] 17. Align the tide overlay height/rows with the engine's bottom-up submersion and avoid re-rendering every 250ms when idle
