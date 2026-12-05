@@ -61,7 +61,7 @@ export function renderGame(board: Board, elapsedMs: number, score: number): stri
       </header>
       <div class="board-wrap" style="--cols:${board.cols};--rows:${board.rows}">
         <div class="board">${rows}</div>
-        <div class="tide-overlay" style="height:${(board.tideLevel / board.maxTide) * 100}%"></div>
+        <div class="tide-overlay" style="height:${(board.tideLevel / board.rows) * 100}%"></div>
       </div>
       <div class="game-footer">
         <span class="diff-badge">${diff.label}</span>

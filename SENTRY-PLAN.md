@@ -43,4 +43,4 @@ Core logic lives in a framework-agnostic engine module (src/engine/) with no DOM
 - [x] 14. Fix goal-tile reveal logic so the goal tile (or the path to it) is revealed by the tide/matching despite submersion, e.g. exclude the goal row from submersion or reveal it at a fixed tide level
 - [x] 15. Reveal multiple path tiles per tide rise (or reveal the full path as tide advances) so pathProgress can reach 100% before the board floods
 - [x] 16. Add a time/tide bonus to score so matching speed matters beyond matchedPairs*100
-- [ ] 17. Align the tide overlay height/rows with the engine's bottom-up submersion and avoid re-rendering every 250ms when idle
+- [x] 17. Align the tide overlay height/rows with the engine's bottom-up submersion and avoid re-rendering every 250ms when idle

@@ -16,6 +16,7 @@ let elapsedMs = 0;
 let lastHighScore = 0;
 let lastIsNewHigh = false;
 let startTime = 0;
+let lastRenderedSecond = -1;
 let tideTimer: number | null = null;
 let tickTimer: number | null = null;
 
@@ -37,10 +38,12 @@ function startGame(diff: Difficulty) {
     if (board.status !== 'playing') endGame();
     render();
   }, DIFFICULTIES[diff].tideRiseIntervalMs);
+  lastRenderedSecond = -1;
   tickTimer = window.setInterval(() => {
     if (!board || board.status !== 'playing') return;
     elapsedMs = Date.now() - startTime;
-    render();
+    const sec = Math.floor(elapsedMs / 1000);
+    if (sec !== lastRenderedSecond) { lastRenderedSecond = sec; render(); }
   }, 250);
   render();
 }
