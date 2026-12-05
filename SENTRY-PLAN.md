@@ -28,7 +28,7 @@ Core logic lives in a framework-agnostic engine module (src/engine/) with no DOM
 
 ## Steps
 - [x] 1. Scaffold project: npm create vite (vanilla-ts), add Vitest, configure npm scripts (dev/build/test), commit
-- [ ] 2. Write engine types and board model (grid, tile values, tide level, path state) with unit tests
+- [x] 2. Write engine types and board model (grid, tile values, tide level, path state) with unit tests
 - [ ] 3. Implement matching logic (flip, match, mismatch, clear) with unit tests
 - [ ] 4. Implement tide-rise mechanic (level increases over time, submerges tiles) with unit tests
 - [ ] 5. Implement hidden-path reveal logic (tide reveals path tiles toward goal) with unit tests
