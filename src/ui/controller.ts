@@ -11,7 +11,6 @@ let screen: Screen = 'title';
 let board: Board | null = null;
 let difficulty: Difficulty = 'moderate';
 let elapsedMs = 0;
-let score = 0;
 let startTime = 0;
 let tideTimer: number | null = null;
 let tickTimer: number | null = null;
@@ -25,7 +24,6 @@ function startGame(diff: Difficulty) {
   difficulty = diff;
   board = createBoard({ rows: 6, cols: 6, pairCount: 8, valueCount: 4, difficulty: diff });
   elapsedMs = 0;
-  score = 0;
   startTime = Date.now();
   screen = 'game';
   clearTimers();
@@ -49,11 +47,15 @@ function endGame() {
   screen = 'end';
 }
 
+function score(): number {
+  return board ? board.matchedPairs * 100 : 0;
+}
+
 function render() {
   if (screen === 'title') app.innerHTML = renderTitle();
   else if (screen === 'difficulty') app.innerHTML = renderDifficulty();
-  else if (screen === 'game' && board) app.innerHTML = renderGame(board, elapsedMs, score);
-  else if (screen === 'end' && board) app.innerHTML = renderEnd(board, elapsedMs, score);
+  else if (screen === 'game' && board) app.innerHTML = renderGame(board, elapsedMs, score());
+  else if (screen === 'end' && board) app.innerHTML = renderEnd(board, elapsedMs, score());
 }
 
 function onClick(e: MouseEvent) {
@@ -73,8 +75,7 @@ function onClick(e: MouseEvent) {
   if (tileEl && board && screen === 'game') {
     const row = Number(tileEl.dataset.row);
     const col = Number(tileEl.dataset.col);
-    const result = selectTile(board, row, col);
-    if (result.kind === 'matched') score += 100;
+    selectTile(board, row, col);
     if (board.status !== 'playing') endGame();
     render();
   }
