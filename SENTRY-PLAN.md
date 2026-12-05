@@ -27,7 +27,7 @@ Plain web: TypeScript + Vite + Vitest, vanilla DOM rendering (no paid services);
 Core logic lives in a framework-agnostic engine module (src/engine/) with no DOM dependencies; the UI is a thin shell over it. To wrap as a plugin, expose the engine as a package (e.g. tidetiles-engine) with a start/step/match/tide API and let any host render the state — same pattern as the canvas/DOM split in rafgarciaa/Tetris.
 
 ## Steps
-- [ ] 1. Scaffold project: npm create vite (vanilla-ts), add Vitest, configure npm scripts (dev/build/test), commit
+- [x] 1. Scaffold project: npm create vite (vanilla-ts), add Vitest, configure npm scripts (dev/build/test), commit
 - [ ] 2. Write engine types and board model (grid, tile values, tide level, path state) with unit tests
 - [ ] 3. Implement matching logic (flip, match, mismatch, clear) with unit tests
 - [ ] 4. Implement tide-rise mechanic (level increases over time, submerges tiles) with unit tests
