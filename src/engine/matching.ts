@@ -1,5 +1,6 @@
 import type { Board, Pos, Tile } from './types';
 import { isSubmerged } from './board';
+import { updateStatus } from './endgame';
 
 export type MatchResult =
   | { kind: 'selected'; tile: Tile }
@@ -38,6 +39,7 @@ export function selectTile(board: Board, row: number, col: number): MatchResult 
     first.state = 'matched';
     tile.state = 'matched';
     board.matchedPairs++;
+    updateStatus(board);
     return { kind: 'matched', tiles: [first, tile] };
   }
 

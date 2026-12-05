@@ -1,5 +1,6 @@
 import type { Board, Tile } from './types';
 import { revealNextPathTile } from './path';
+import { updateStatus } from './endgame';
 
 export type TideResult =
   | { kind: 'risen'; tideLevel: number; newlySubmerged: Tile[] }
@@ -36,8 +37,8 @@ export function riseTide(board: Board): TideResult {
 
   revealNextPathTile(board);
 
-  if (board.tideLevel >= board.maxTide) {
-    board.status = 'lost';
+  updateStatus(board);
+  if (board.status === 'lost') {
     return { kind: 'flooded', tideLevel: board.tideLevel };
   }
 
