@@ -16,6 +16,22 @@ export function revealNextPathTile(board: Board): boolean {
   return false;
 }
 
+// Reveal up to `count` eligible hidden path tiles (not submerged, not matched).
+export function revealNextPathTiles(board: Board, count: number): number {
+  let revealed = 0;
+  for (const p of board.path.tiles) {
+    if (revealed >= count) break;
+    const t = board.tiles[p.row]?.[p.col];
+    if (!t) continue;
+    if (t.state === 'hidden' && !isTileSubmerged(board, t)) {
+      t.state = 'revealed';
+      board.path.revealedCount++;
+      revealed++;
+    }
+  }
+  return revealed;
+}
+
 // Reveal every eligible hidden path tile (not submerged, not matched).
 export function revealPath(board: Board): number {
   let revealed = 0;

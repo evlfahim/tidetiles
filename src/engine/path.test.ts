@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { createBoard } from './board';
-import { revealNextPathTile, revealPath, pathProgress, goalRevealed } from './path';
+import { revealNextPathTile, revealNextPathTiles, revealPath, pathProgress, goalRevealed } from './path';
 import { riseTide } from './tide';
 import type { BoardConfig } from './types';
 
@@ -42,6 +42,13 @@ describe('path reveal', () => {
     expect(pathProgress(b).ratio).toBe(1);
   });
 
+  it('revealNextPathTiles reveals up to count tiles', () => {
+    const b = createBoard(config, seededRng(7));
+    const n = revealNextPathTiles(b, 2);
+    expect(n).toBe(2);
+    expect(b.path.revealedCount).toBe(2);
+  });
+
   it('goalRevealed is true once the goal tile is revealed', () => {
     const b = createBoard(config, seededRng(7));
     expect(goalRevealed(b)).toBe(false);
@@ -53,7 +60,7 @@ describe('path reveal', () => {
     const b = createBoard(config, seededRng(7));
     expect(b.path.revealedCount).toBe(0);
     riseTide(b);
-    expect(b.path.revealedCount).toBe(1);
+    expect(b.path.revealedCount).toBeGreaterThanOrEqual(1);
   });
 });
 

@@ -1,5 +1,5 @@
 import type { Board, Tile } from './types';
-import { revealNextPathTile } from './path';
+import { revealNextPathTiles } from './path';
 import { updateStatus } from './endgame';
 
 export type TideResult =
@@ -36,7 +36,7 @@ export function riseTide(board: Board): TideResult {
     if (!sel || sel.state === 'submerged') board.selected = null;
   }
 
-  revealNextPathTile(board);
+  revealNextPathTiles(board, 2);
 
   updateStatus(board);
   if (board.status !== 'playing') {
