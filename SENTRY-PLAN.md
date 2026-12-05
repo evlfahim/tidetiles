@@ -37,6 +37,6 @@ Core logic lives in a framework-agnostic engine module (src/engine/) with no DOM
 - [x] 8. Wire UI to engine via a thin controller; render board, tide overlay, timer, score
 - [x] 9. Add localStorage high scores and difficulty tiers (calm/moderate/storm)
 - [x] 10. Add responsive CSS so tiles fit most screens without resizing
-- [ ] 11. Add end-game screens with play-again/main-menu and verify full loop in browser
+- [x] 11. Add end-game screens with play-again/main-menu and verify full loop in browser
 - [ ] 12. Run full test suite and production build; fix any failures
 - [ ] 13. Write README: how to run locally (npm install && npm run dev), how to test, how to build, and how to turn the engine into a plugin (import tidetiles-engine, drive it from any host)
