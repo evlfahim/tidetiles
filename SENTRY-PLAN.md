@@ -34,7 +34,7 @@ Core logic lives in a framework-agnostic engine module (src/engine/) with no DOM
 - [x] 5. Implement hidden-path reveal logic (tide reveals path tiles toward goal) with unit tests
 - [x] 6. Implement win/lose conditions (goal reached vs board flooded) with unit tests
 - [x] 7. Build UI shell: title screen, difficulty select, game screen, win/lose screens with play-again and main-menu buttons
-- [ ] 8. Wire UI to engine via a thin controller; render board, tide overlay, timer, score
+- [x] 8. Wire UI to engine via a thin controller; render board, tide overlay, timer, score
 - [ ] 9. Add localStorage high scores and difficulty tiers (calm/moderate/storm)
 - [ ] 10. Add responsive CSS so tiles fit most screens without resizing
 - [ ] 11. Add end-game screens with play-again/main-menu and verify full loop in browser
