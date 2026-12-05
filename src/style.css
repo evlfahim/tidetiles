@@ -42,3 +42,36 @@ h2 { margin: 0; font-size: 1.6rem; }
 
 .new-high { color: #ffd166; font-weight: 700; margin: 0.5rem 0 0; }
 .diff-meta { opacity: 0.85; font-size: 0.85rem; }
+
+/* Responsive: fit most screens without resizing */
+:root { --board-size: min(92vw, 480px, calc(100dvh - 260px)); }
+.screen { max-width: min(560px, 100%); }
+.logo { font-size: clamp(2rem, 10vw, 3rem); }
+h2 { font-size: clamp(1.2rem, 5vw, 1.6rem); }
+.board-wrap { width: var(--board-size); min-width: 200px; }
+.board { gap: clamp(2px, 1vw, 4px); }
+.tile { font-size: clamp(0.7rem, 4.5vw, 1.2rem); border-radius: clamp(4px, 1.5vw, 6px); }
+.tile-value { font-size: clamp(0.65rem, 4vw, 1.1rem); }
+.hud { gap: 8px; }
+.hud-item { padding: 4px 8px; min-width: 0; flex: 1 1 auto; }
+.hud-value { font-size: clamp(0.85rem, 3.5vw, 1.1rem); }
+.hud-label { font-size: clamp(0.55rem, 2.5vw, 0.65rem); }
+.btn { padding: 10px 20px; font-size: clamp(0.85rem, 3.5vw, 1rem); }
+.game-footer { flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 420px) {
+  #app { padding: 10px; }
+  .screen { gap: 12px; }
+  .hud { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .end-stats { flex-wrap: wrap; justify-content: center; }
+  .end-actions { flex-direction: column; width: 100%; }
+  .end-actions .btn { width: 100%; }
+}
+@media (max-height: 600px) {
+  :root { --board-size: min(92vw, 420px, calc(100dvh - 220px)); }
+  .screen { gap: 10px; }
+  .hud { gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tide-overlay, .btn, .tile { transition: none; }
+}
