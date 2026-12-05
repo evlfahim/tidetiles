@@ -1,0 +1,1 @@
+- 2026-12-05 05:51 Step 1 done: Scaffolded TideTiles with npm create vite (vanilla-ts) into the project root, added Vitest, configured dev/build/test scripts, verified production build and test run pass, and committed.
